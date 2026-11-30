@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import posthog from "posthog-js";
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 export default function StripeCalculator() {
@@ -12,6 +13,13 @@ export default function StripeCalculator() {
   const [fxOn, setFxOn] = useState(true);
   const [fx, setFx] = useState("1");
   const [payoutFee, setPayoutFee] = useState("0");
+  const handleModeChange = (selectedMode: "forward" | "reverse") => {
+    setMode(selectedMode);
+    posthog.capture("calculator_mode_selected", {
+      calculator: "stripe_international_fee",
+      selected_mode: selectedMode,
+    });
+  };
   const result = useMemo(() => {
     const p = (Number(base) + Number(intl)) / 100;
     const f = fxOn ? Number(fx) / 100 : 0;
@@ -34,8 +42,8 @@ export default function StripeCalculator() {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="mb-6 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setMode("forward")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "forward" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Charge → Net payout</button>
-        <button type="button" onClick={() => setMode("reverse")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "reverse" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Target net → Charge</button>
+        <button type="button" onClick={() => handleModeChange("forward")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "forward" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Charge → Net payout</button>
+        <button type="button" onClick={() => handleModeChange("reverse")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "reverse" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Target net → Charge</button>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
         {input(mode === "forward" ? "Customer charge (USD)" : "Target net payout (USD)", mode === "forward" ? charge : target, mode === "forward" ? setCharge : setTarget)}

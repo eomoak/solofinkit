@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "SoloFinKit - Financial & Cross-Border Calculators",
+  description: "Practical financial and cross-border calculators for freelancers, independent professionals, and global sellers.",
+  alternates: { canonical: "https://www.solofinkit.com/" },
+};
+
 import Link from "next/link";
 import { TOOLS } from "../data/tools";
 

@@ -6,7 +6,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 
 const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
-const siteUrl = "https://solofinkit.com";
+const siteUrl = "https://www.solofinkit.com";
 const logoUrl = `${siteUrl}/solofinkit-logo.svg`;
 
 export const metadata: Metadata = {

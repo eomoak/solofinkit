@@ -13,10 +13,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Wise vs PayPal Transfer & Fee Calculator | SoloFinKit",
+  title: "Wise vs PayPal Transfer & Fee Calculator",
   description,
-  alternates: { canonical: "https://solofinkit.com/wise-vs-paypal-transfer-calculator" },
-  openGraph: { title: "Wise vs PayPal Transfer & Fee Calculator | SoloFinKit", description, url: "https://solofinkit.com/wise-vs-paypal-transfer-calculator", siteName: "SoloFinKit", type: "website" },
+  alternates: { canonical: "https://www.solofinkit.com/wise-vs-paypal-transfer-calculator" },
+  openGraph: { title: "Wise vs PayPal Transfer & Fee Calculator", description, url: "https://www.solofinkit.com/wise-vs-paypal-transfer-calculator", siteName: "SoloFinKit", type: "website" },
 };
 
 export default function Page() {

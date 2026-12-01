@@ -13,10 +13,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Hourly Rate to Annual Salary Calculator | SoloFinKit",
+  title: "Hourly Rate to Annual Salary Calculator",
   description,
-  alternates: { canonical: "https://solofinkit.com/hourly-rate-to-salary-calculator" },
-  openGraph: { title: "Hourly Rate to Annual Salary Calculator | SoloFinKit", description, url: "https://solofinkit.com/hourly-rate-to-salary-calculator", siteName: "SoloFinKit", type: "website" },
+  alternates: { canonical: "https://www.solofinkit.com/hourly-rate-to-salary-calculator" },
+  openGraph: { title: "Hourly Rate to Annual Salary Calculator", description, url: "https://www.solofinkit.com/hourly-rate-to-salary-calculator", siteName: "SoloFinKit", type: "website" },
 };
 
 export default function Page() {

@@ -13,10 +13,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "PayPal vs Stripe Fees for International Payments | SoloFinKit",
+  title: "PayPal vs Stripe Fees for International Payments",
   description,
-  alternates: { canonical: "https://solofinkit.com/paypal-vs-stripe-fees" },
-  openGraph: { title: "PayPal vs Stripe Fees for International Payments | SoloFinKit", description, url: "https://solofinkit.com/paypal-vs-stripe-fees", siteName: "SoloFinKit", type: "article" },
+  alternates: { canonical: "https://www.solofinkit.com/paypal-vs-stripe-fees" },
+  openGraph: { title: "PayPal vs Stripe Fees for International Payments", description, url: "https://www.solofinkit.com/paypal-vs-stripe-fees", siteName: "SoloFinKit", type: "article" },
 };
 
 export default function Page() {

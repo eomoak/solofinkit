@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://solofinkit.com/sitemap.xml",
+    sitemap: "https://www.solofinkit.com/sitemap.xml",
   };
 }

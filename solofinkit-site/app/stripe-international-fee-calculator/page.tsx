@@ -28,10 +28,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Stripe International Fee & Payout Calculator | SoloFinKit",
+  title: "Stripe International Fee & Payout Calculator",
   description,
-  alternates: { canonical: "https://solofinkit.com/stripe-international-fee-calculator" },
-  openGraph: { title: "Stripe International Fee & Payout Calculator | SoloFinKit", description, url: "https://solofinkit.com/stripe-international-fee-calculator", siteName: "SoloFinKit", type: "website" },
+  alternates: { canonical: "https://www.solofinkit.com/stripe-international-fee-calculator" },
+  openGraph: { title: "Stripe International Fee & Payout Calculator", description, url: "https://www.solofinkit.com/stripe-international-fee-calculator", siteName: "SoloFinKit", type: "website" },
 };
 
 export default function Page() {

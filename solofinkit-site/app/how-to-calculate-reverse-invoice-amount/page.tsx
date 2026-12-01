@@ -13,10 +13,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "How to Calculate a Reverse Invoice Amount | SoloFinKit",
+  title: "How to Calculate a Reverse Invoice Amount",
   description,
-  alternates: { canonical: "https://solofinkit.com/how-to-calculate-reverse-invoice-amount" },
-  openGraph: { title: "How to Calculate a Reverse Invoice Amount | SoloFinKit", description, url: "https://solofinkit.com/how-to-calculate-reverse-invoice-amount", siteName: "SoloFinKit", type: "article" },
+  alternates: { canonical: "https://www.solofinkit.com/how-to-calculate-reverse-invoice-amount" },
+  openGraph: { title: "How to Calculate a Reverse Invoice Amount", description, url: "https://www.solofinkit.com/how-to-calculate-reverse-invoice-amount", siteName: "SoloFinKit", type: "article" },
 };
 
 function invoice(target: number, pct: number, fixed: number) {

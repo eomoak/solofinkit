@@ -27,7 +27,7 @@ export default function JsonLd({
       operatingSystem: "Any",
       offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       description,
-      url: `https://solofinkit.com${path}`,
+      url: `https://www.solofinkit.com${path}`,
     });
   }
 

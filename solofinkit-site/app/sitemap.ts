@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { ACTIVE_TOOLS } from "../data/tools";
 
-const BASE_URL = "https://solofinkit.com";
+const BASE_URL = "https://www.solofinkit.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes = ["", "/about", "/privacy", "/terms", "/contact"];

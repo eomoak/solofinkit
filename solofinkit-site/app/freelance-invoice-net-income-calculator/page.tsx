@@ -28,10 +28,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Freelance Invoice & Net Take-Home Calculator | SoloFinKit",
+  title: "Freelance Invoice & Net Take-Home Calculator",
   description,
-  alternates: { canonical: "https://solofinkit.com/freelance-invoice-net-income-calculator" },
-  openGraph: { title: "Freelance Invoice & Net Take-Home Calculator | SoloFinKit", description, url: "https://solofinkit.com/freelance-invoice-net-income-calculator", siteName: "SoloFinKit", type: "website" },
+  alternates: { canonical: "https://www.solofinkit.com/freelance-invoice-net-income-calculator" },
+  openGraph: { title: "Freelance Invoice & Net Take-Home Calculator", description, url: "https://www.solofinkit.com/freelance-invoice-net-income-calculator", siteName: "SoloFinKit", type: "website" },
 };
 
 export default function Page() {

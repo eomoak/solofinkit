@@ -2,6 +2,7 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import posthog from "posthog-js";
 import Link from "next/link";
 import JsonLd from "../../components/JsonLd";
 import RelatedCalculators from "../../components/RelatedCalculators";
@@ -179,11 +180,23 @@ export default function PayPalInternationalFeeCalculator() {
     });
   };
 
+  const handleModeChange = (selectedMode: "forward" | "reverse") => {
+    setMode(selectedMode);
+    posthog.capture("calculator_mode_selected", {
+      calculator: "paypal_international_fee",
+      selected_mode: selectedMode,
+    });
+  };
+
   const handleCopyInvoiceAmount = async () => {
     const textToCopy = results.invoiceAmount.toFixed(2);
 
     try {
       await navigator.clipboard.writeText(textToCopy);
+      posthog.capture("calculation_result_copied", {
+        calculator: "paypal_international_fee",
+        result_type: "reverse_invoice_amount",
+      });
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -250,7 +263,7 @@ export default function PayPalInternationalFeeCalculator() {
           <div className="grid grid-cols-2 border-b border-slate-200 bg-slate-100/70">
             <button
               type="button"
-              onClick={() => setMode("forward")}
+              onClick={() => handleModeChange("forward")}
               className={`py-4 px-4 text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 ${
                 mode === "forward"
                   ? "bg-white text-slate-900 border-b-2 border-blue-600 shadow-sm"
@@ -265,7 +278,7 @@ export default function PayPalInternationalFeeCalculator() {
 
             <button
               type="button"
-              onClick={() => setMode("reverse")}
+              onClick={() => handleModeChange("reverse")}
               className={`py-4 px-4 text-sm sm:text-base font-semibold transition-all flex items-center justify-center gap-2 ${
                 mode === "reverse"
                   ? "bg-white text-slate-900 border-b-2 border-amber-500 shadow-sm"

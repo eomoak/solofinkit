@@ -1,5 +1,6 @@
 "use client";
 import { useMemo, useState } from "react";
+import posthog from "posthog-js";
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 
 export default function FreelanceInvoiceCalculator() {
@@ -12,6 +13,13 @@ export default function FreelanceInvoiceCalculator() {
   const [paymentRate, setPaymentRate] = useState("2.9");
   const [taxRate, setTaxRate] = useState("20");
   const [expenses, setExpenses] = useState("250");
+  const handleModeChange = (selectedMode: "forward" | "reverse") => {
+    setMode(selectedMode);
+    posthog.capture("calculator_mode_selected", {
+      calculator: "freelance_invoice_net_income",
+      selected_mode: selectedMode,
+    });
+  };
   const result = useMemo(() => {
     const p = Number(paymentRate) / 100, t = Number(taxRate) / 100;
     const e = Number(expenses);
@@ -32,8 +40,8 @@ export default function FreelanceInvoiceCalculator() {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="mb-6 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setMode("forward")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "forward" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Invoice → Take-home</button>
-        <button type="button" onClick={() => setMode("reverse")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "reverse" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Target take-home → Invoice</button>
+        <button type="button" onClick={() => handleModeChange("forward")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "forward" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Invoice → Take-home</button>
+        <button type="button" onClick={() => handleModeChange("reverse")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "reverse" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Target take-home → Invoice</button>
       </div>
       {mode === "forward" && <div className="mb-5 rounded-lg bg-slate-50 p-3"><label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={hourlyMode} onChange={(e) => setHourlyMode(e.target.checked)} /> Calculate invoice from hourly rate × hours</label></div>}
       <div className="grid gap-5 md:grid-cols-2">

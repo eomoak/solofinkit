@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import posthog from "posthog-js";
 
 const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const num = (s: string) => Math.max(0, Number.parseFloat(s) || 0);
@@ -40,7 +41,13 @@ export default function WisePayPalCalculator() {
 
   const copy = async () => {
     const text = `Wise estimated received: ${money(result.wiseNet)}\nPayPal estimated received: ${money(result.ppNet)}`;
-    try { await navigator.clipboard.writeText(text); } catch { /* clipboard may be unavailable */ }
+    try {
+      await navigator.clipboard.writeText(text);
+      posthog.capture("calculation_result_copied", {
+        calculator: "wise_paypal_transfer",
+        result_type: "comparison",
+      });
+    } catch { /* clipboard may be unavailable */ }
   };
 
   return (

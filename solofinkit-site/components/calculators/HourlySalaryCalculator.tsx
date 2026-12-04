@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import posthog from "posthog-js";
 
 const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const n = (v: string) => Math.max(0, Number.parseFloat(v) || 0);
@@ -13,6 +14,14 @@ export default function HourlySalaryCalculator() {
   const [weeks, setWeeks] = useState("48");
   const [nonBillable, setNonBillable] = useState("15");
   const [reserve, setReserve] = useState("20");
+
+  const handleModeChange = (selectedMode: "hourly" | "salary") => {
+    setMode(selectedMode);
+    posthog.capture("calculator_mode_selected", {
+      calculator: "hourly_salary",
+      selected_mode: selectedMode,
+    });
+  };
 
   const result = useMemo(() => {
     const weeklyHours = n(hours);
@@ -37,8 +46,8 @@ export default function HourlySalaryCalculator() {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="mb-6 flex flex-wrap gap-2">
-        <button type="button" onClick={() => setMode("hourly")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "hourly" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Hourly rate → salary</button>
-        <button type="button" onClick={() => setMode("salary")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "salary" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Salary → hourly rate</button>
+        <button type="button" onClick={() => handleModeChange("hourly")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "hourly" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Hourly rate → salary</button>
+        <button type="button" onClick={() => handleModeChange("salary")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "salary" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Salary → hourly rate</button>
       </div>
       <div className="grid gap-5 sm:grid-cols-2">
         {mode === "hourly" ? field("Hourly rate (USD)", rate, setRate) : field("Annual gross salary (USD)", salary, setSalary)}

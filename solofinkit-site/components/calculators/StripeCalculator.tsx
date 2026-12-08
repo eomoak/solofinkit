@@ -1,8 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
-const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+import CurrencySelector, { formatCurrency, type CurrencyCode } from "./CurrencySelector";
 
 export default function StripeCalculator() {
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
+  const usd = (value: number) => formatCurrency(value, currency);
   const [mode, setMode] = useState<"forward" | "reverse">("forward");
   const [charge, setCharge] = useState("1000");
   const [target, setTarget] = useState("950");
@@ -33,16 +35,28 @@ export default function StripeCalculator() {
   );
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
+      <div className="mb-5 grid gap-4 sm:grid-cols-2">
+        <CurrencySelector value={currency} onChange={setCurrency} />
+        <div>
+          <p className="mb-2 text-sm font-semibold text-slate-700">Fee presets (editable)</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={() => { setBase("2.9"); setIntl("1.5"); setFixed("0.30"); }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-slate-50">US Standard</button>
+            <button type="button" onClick={() => { setBase("1.5"); setIntl("0"); setFixed("0.25"); }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-slate-50">UK / EU</button>
+            <button type="button" onClick={() => { setBase("2.9"); setIntl("1.5"); setFixed("0.30"); }} className="rounded-lg border border-slate-300 px-3 py-2 text-xs font-semibold hover:bg-slate-50">Custom (edit below)</button>
+          </div>
+          <p className="mt-1 text-xs text-slate-500">Illustrative starting assumptions only; verify your account-specific Stripe pricing.</p>
+        </div>
+      </div>
       <div className="mb-6 flex flex-wrap gap-2">
         <button type="button" onClick={() => setMode("forward")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "forward" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Charge → Net payout</button>
         <button type="button" onClick={() => setMode("reverse")} className={`rounded-lg px-4 py-2 text-sm font-semibold ${mode === "reverse" ? "bg-slate-900 text-white" : "bg-slate-100 text-slate-700"}`}>Target net → Charge</button>
       </div>
       <div className="grid gap-5 md:grid-cols-2">
-        {input(mode === "forward" ? "Customer charge (USD)" : "Target net payout (USD)", mode === "forward" ? charge : target, mode === "forward" ? setCharge : setTarget)}
+        {input(mode === "forward" ? "Customer charge" : "Target net payout", mode === "forward" ? charge : target, mode === "forward" ? setCharge : setTarget)}
         {input("Base processing rate (%)", base, setBase)}
         {input("International card add-on (%)", intl, setIntl)}
-        {input("Fixed processing fee (USD)", fixed, setFixed)}
-        {input("Additional payout fee (USD)", payoutFee, setPayoutFee)}
+        {input("Fixed processing fee", fixed, setFixed)}
+        {input("Additional payout fee", payoutFee, setPayoutFee)}
         <div className="flex items-center gap-3 pt-6">
           <input id="stripe-fx" type="checkbox" checked={fxOn} onChange={(e) => setFxOn(e.target.checked)} className="h-4 w-4" />
           <label htmlFor="stripe-fx" className="text-sm font-medium text-slate-700">Include estimated currency conversion cost</label>
@@ -61,7 +75,7 @@ export default function StripeCalculator() {
           </div>
         </>}
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-slate-500">Illustrative assumptions only. Stripe fees vary by country, account, payment method, card origin, currency, and plan. Verify rates in your Stripe Dashboard.</p>
+      <p className="mt-4 text-xs leading-relaxed text-slate-500">Illustrative assumptions only. Stripe fees vary by country, account, payment method, card origin, currency, and plan. Verify rates in your Stripe Dashboard. The currency selector changes display formatting only; it does not convert the underlying amount.</p>
     </section>
   );
 }

@@ -7,6 +7,9 @@ import JsonLd from "../../components/JsonLd";
 import RelatedCalculators from "../../components/RelatedCalculators";
 
 // 常见跨境收款国家/地区预设费率结构
+type DisplayCurrency = "USD" | "EUR" | "GBP" | "CAD" | "AUD";
+const CURRENCY_SYMBOLS: Record<DisplayCurrency, string> = { USD: "$", EUR: "€", GBP: "£", CAD: "CA$", AUD: "A$" };
+
 const PRESET_REGIONS = [
   {
     id: "us-intl",
@@ -59,6 +62,7 @@ export default function PayPalInternationalFeeCalculator() {
   const [mode, setMode] = useState<"forward" | "reverse">("forward");
   const [amountInput, setAmountInput] = useState<string>("1000");
   const [selectedRegionId, setSelectedRegionId] = useState<string>("us-intl");
+  const [displayCurrency, setDisplayCurrency] = useState<DisplayCurrency>("USD");
   const [customPercent, setCustomPercent] = useState<string>("4.49");
   const [customFixed, setCustomFixed] = useState<string>("0.49");
   const [includeFxConversion, setIncludeFxConversion] = useState<boolean>(true);
@@ -81,6 +85,9 @@ export default function PayPalInternationalFeeCalculator() {
     if (found && regionId !== "custom") {
       setCustomPercent(found.basePercent.toString());
       setCustomFixed(found.fixedFee.toString());
+      if (["USD", "EUR", "GBP"].includes(found.currencyCode)) {
+        setDisplayCurrency(found.currencyCode as DisplayCurrency);
+      }
     }
   };
 
@@ -286,13 +293,13 @@ export default function PayPalInternationalFeeCalculator() {
               <div>
                 <label className="block text-sm font-semibold text-slate-800 mb-2">
                   {mode === "forward"
-                    ? `Gross Invoice Amount Client Sends (${activeRegion.currencyCode})`
-                    : `Desired Net Payout You Want to Receive (${activeRegion.currencyCode})`}
+                    ? `Gross Invoice Amount Client Sends (${displayCurrency})`
+                    : `Desired Net Payout You Want to Receive (${displayCurrency})`}
                 </label>
 
                 <div className="relative">
                   <span className="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-500 font-semibold text-lg">
-                    {activeRegion.currencySymbol}
+                    {CURRENCY_SYMBOLS[displayCurrency]}
                   </span>
 
                   <input
@@ -315,7 +322,7 @@ export default function PayPalInternationalFeeCalculator() {
                       onClick={() => setAmountInput(preset.toString())}
                       className="px-3 py-1 text-xs font-medium bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md transition"
                     >
-                      {activeRegion.currencySymbol}
+                      {CURRENCY_SYMBOLS[displayCurrency]}
                       {preset.toLocaleString()}
                     </button>
                   ))}
@@ -340,6 +347,21 @@ export default function PayPalInternationalFeeCalculator() {
                   ))}
                 </select>
 
+                <div className="mt-4">
+                  <label className="block text-sm font-semibold text-slate-800 mb-2">Display Currency</label>
+                  <select
+                    value={displayCurrency}
+                    onChange={(e) => setDisplayCurrency(e.target.value as DisplayCurrency)}
+                    className="w-full px-3.5 py-3 text-sm font-medium text-slate-800 bg-white border border-slate-300 rounded-xl"
+                  >
+                    <option value="USD">USD ($)</option>
+                    <option value="EUR">EUR (€)</option>
+                    <option value="GBP">GBP (£)</option>
+                    <option value="CAD">CAD (CA$)</option>
+                    <option value="AUD">AUD (A$)</option>
+                  </select>
+                  <p className="mt-1 text-xs text-slate-500">Changes display currency only; no exchange-rate conversion is applied.</p>
+                </div>
                 <p className="mt-1.5 text-xs text-slate-500">
                   {activeRegion.note}
                 </p>
@@ -374,12 +396,12 @@ export default function PayPalInternationalFeeCalculator() {
 
                 <div>
                   <label className="block text-xs font-semibold text-slate-700 mb-1.5">
-                    Fixed Fee ({activeRegion.currencyCode})
+                    Fixed Fee ({displayCurrency})
                   </label>
 
                   <div className="relative">
                     <span className="absolute inset-y-0 left-3 flex items-center text-slate-400 text-sm">
-                      {activeRegion.currencySymbol}
+                      {CURRENCY_SYMBOLS[displayCurrency]}
                     </span>
 
                     <input
@@ -460,7 +482,7 @@ export default function PayPalInternationalFeeCalculator() {
 
                 <div className="flex items-baseline gap-2 my-2">
                   <span className="text-4xl sm:text-5xl font-extrabold tracking-tight text-amber-400">
-                    {activeRegion.currencySymbol}
+                    {CURRENCY_SYMBOLS[displayCurrency]}
                     {formatMoney(
                       mode === "forward"
                         ? results.netReceived
@@ -469,7 +491,7 @@ export default function PayPalInternationalFeeCalculator() {
                   </span>
 
                   <span className="text-sm font-medium text-slate-400">
-                    {activeRegion.currencyCode}
+                    {displayCurrency}
                   </span>
                 </div>
 
@@ -509,7 +531,7 @@ export default function PayPalInternationalFeeCalculator() {
                     </span>
 
                     <span className="font-semibold text-white">
-                      {activeRegion.currencySymbol}
+                      {CURRENCY_SYMBOLS[displayCurrency]}
                       {formatMoney(results.invoiceAmount)}
                     </span>
                   </div>
@@ -517,12 +539,12 @@ export default function PayPalInternationalFeeCalculator() {
                   <div className="flex justify-between items-center">
                     <span className="text-slate-400">
                       PayPal Processing Fee ({customPercent}% +{" "}
-                      {activeRegion.currencySymbol}
+                      {CURRENCY_SYMBOLS[displayCurrency]}
                       {customFixed})
                     </span>
 
                     <span className="font-semibold text-rose-400">
-                      -{activeRegion.currencySymbol}
+                      -{CURRENCY_SYMBOLS[displayCurrency]}
                       {formatMoney(results.paypalFee)}
                     </span>
                   </div>
@@ -534,7 +556,7 @@ export default function PayPalInternationalFeeCalculator() {
                     </span>
 
                     <span className="font-semibold text-rose-400">
-                      -{activeRegion.currencySymbol}
+                      -{CURRENCY_SYMBOLS[displayCurrency]}
                       {formatMoney(results.fxLoss)}
                     </span>
                   </div>
@@ -545,7 +567,7 @@ export default function PayPalInternationalFeeCalculator() {
                     </span>
 
                     <span className="font-bold text-rose-400">
-                      -{activeRegion.currencySymbol}
+                      -{CURRENCY_SYMBOLS[displayCurrency]}
                       {formatMoney(results.totalDeductions)} (
                       {results.effectiveFeePercent.toFixed(2)}%)
                     </span>
@@ -557,7 +579,7 @@ export default function PayPalInternationalFeeCalculator() {
                     </span>
 
                     <span className="font-bold text-emerald-400">
-                      {activeRegion.currencySymbol}
+                      {CURRENCY_SYMBOLS[displayCurrency]}
                       {formatMoney(results.netReceived)}
                     </span>
                   </div>

@@ -28,10 +28,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Freelance Invoice & Net Take-Home Calculator",
+  title: "Freelance Invoice & Net Take-Home Calculator | SoloFinKit",
   description,
   alternates: { canonical: "https://www.solofinkit.com/freelance-invoice-net-income-calculator" },
-  openGraph: { title: "Freelance Invoice & Net Take-Home Calculator", description, url: "https://www.solofinkit.com/freelance-invoice-net-income-calculator", siteName: "SoloFinKit", type: "website" },
+  openGraph: { title: "Freelance Invoice & Net Take-Home Calculator | SoloFinKit", description, url: "https://www.solofinkit.com/freelance-invoice-net-income-calculator", siteName: "SoloFinKit", type: "website" },
 };
 
 export default function Page() {
@@ -49,6 +49,9 @@ export default function Page() {
         <section className="mt-12 space-y-4">
           <h2 className="text-2xl font-bold text-slate-900">How the calculation works</h2>
           <p className="leading-relaxed text-slate-600">The estimate subtracts payment fees from gross invoice revenue, calculates the tax reserve on the amount after payment fees, and then subtracts fixed business expenses. Reverse mode solves for the gross invoice required to reach your target net amount using the same assumptions.</p>
+          <h2 className="text-2xl font-bold text-slate-900">Reverse Invoice Calculation: Work Backward from Your Target Net</h2>
+          <p className="leading-relaxed text-slate-600">A reverse invoice calculation starts with the amount you want to keep and works backward to estimate the gross invoice. In this calculator, the model accounts for the percentage payment fee, the tax-reserve percentage applied after payment fees, and fixed expenses. In simplified form, required invoice = (target net + fixed expenses) ÷ [1 − payment fee rate − tax reserve rate × (1 − payment fee rate)]. Enter your own assumptions because payment costs, tax treatment, VAT obligations, and deductible expenses vary by country. This is a planning estimate, not tax or VAT advice.</p>
+          <p className="leading-relaxed text-slate-600">To compare your hourly earnings with a salary or contract offer, use the <a href="/hourly-rate-to-salary-calculator" className="font-semibold text-blue-700 underline underline-offset-4">Hourly Rate to Annual & Monthly Salary Calculator</a>.</p>
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white">
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-100 text-slate-700"><tr><th className="px-4 py-3">Scenario</th><th className="px-4 py-3 text-right">Gross</th><th className="px-4 py-3 text-right">Estimated net</th></tr></thead>

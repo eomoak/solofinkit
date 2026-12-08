@@ -1,11 +1,3 @@
-import type { Metadata } from "next";
-
-export const metadata: Metadata = {
-  title: "SoloFinKit - Financial & Cross-Border Calculators",
-  description: "Practical financial and cross-border calculators for freelancers, independent professionals, and global sellers.",
-  alternates: { canonical: "https://www.solofinkit.com/" },
-};
-
 import Link from "next/link";
 import { TOOLS } from "../data/tools";
 
@@ -49,6 +41,11 @@ export default function HomePage() {
             <h2 className="mt-3 text-3xl font-bold tracking-tight text-slate-900">Financial Tools & Guides</h2>
             <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-500 sm:text-base">
               Calculators and practical guides for payment costs, cross-border transfers, income planning, and freelance invoicing.
+            </p>
+            <p className="mt-3 text-sm font-semibold">
+              <Link href="/hourly-rate-to-salary-calculator" className="text-blue-700 underline underline-offset-4 hover:text-blue-900">
+                Hourly Rate to Annual & Monthly Salary Calculator
+              </Link>
             </p>
           </div>
           <p className="text-sm text-slate-400">{TOOLS.filter((tool) => tool.status === "active").length} pages available</p>

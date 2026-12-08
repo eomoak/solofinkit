@@ -1,8 +1,10 @@
 "use client";
 import { useMemo, useState } from "react";
-const usd = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
+import CurrencySelector, { formatCurrency, type CurrencyCode } from "./CurrencySelector";
 
 export default function FreelanceInvoiceCalculator() {
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
+  const usd = (value: number) => formatCurrency(value, currency);
   const [mode, setMode] = useState<"forward" | "reverse">("forward");
   const [gross, setGross] = useState("5000");
   const [hourly, setHourly] = useState("75");
@@ -37,10 +39,11 @@ export default function FreelanceInvoiceCalculator() {
       </div>
       {mode === "forward" && <div className="mb-5 rounded-lg bg-slate-50 p-3"><label className="flex items-center gap-2 text-sm font-medium text-slate-700"><input type="checkbox" checked={hourlyMode} onChange={(e) => setHourlyMode(e.target.checked)} /> Calculate invoice from hourly rate × hours</label></div>}
       <div className="grid gap-5 md:grid-cols-2">
-        {mode === "forward" ? (hourlyMode ? <>{field("Hourly rate (USD)", hourly, setHourly)}{field("Billable hours", hours, setHours)}</> : field("Gross invoice (USD)", gross, setGross)) : field("Target net take-home (USD)", target, setTarget)}
+        <CurrencySelector value={currency} onChange={setCurrency} />
+        {mode === "forward" ? (hourlyMode ? <>{field("Hourly rate", hourly, setHourly)}{field("Billable hours", hours, setHours)}</> : field("Gross invoice", gross, setGross)) : field("Target net take-home", target, setTarget)}
         {field("Payment processing fee (%)", paymentRate, setPaymentRate)}
         {field("Tax reserve (%)", taxRate, setTaxRate)}
-        {field("Fixed business expenses (USD)", expenses, setExpenses)}
+        {field("Fixed business expenses", expenses, setExpenses)}
       </div>
       <div className="mt-7 rounded-xl bg-slate-900 p-5 text-white">
         {"error" in result ? <p className="text-amber-300">{result.error}</p> : <>
@@ -54,7 +57,7 @@ export default function FreelanceInvoiceCalculator() {
           </div>
         </>}
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-slate-500">Planning estimate, not tax advice. Tax reserve is modeled as a percentage of revenue after payment fees. Actual taxable income and deductible expenses depend on your jurisdiction and circumstances.</p>
+      <p className="mt-4 text-xs leading-relaxed text-slate-500">Planning estimate, not tax advice. Tax reserve is modeled as a percentage of revenue after payment fees. Actual taxable income and deductible expenses depend on your jurisdiction and circumstances. The currency selector changes display formatting only; it does not convert currencies.</p>
     </section>
   );
 }

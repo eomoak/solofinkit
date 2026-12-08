@@ -13,10 +13,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "Wise vs PayPal Transfer & Fee Calculator",
+  title: "Wise Fees Calculator: International Transfer Cost Estimator",
   description,
   alternates: { canonical: "https://www.solofinkit.com/wise-vs-paypal-transfer-calculator" },
-  openGraph: { title: "Wise vs PayPal Transfer & Fee Calculator", description, url: "https://www.solofinkit.com/wise-vs-paypal-transfer-calculator", siteName: "SoloFinKit", type: "website" },
+  openGraph: { title: "Wise Fees Calculator: International Transfer Cost Estimator", description, url: "https://www.solofinkit.com/wise-vs-paypal-transfer-calculator", siteName: "SoloFinKit", type: "website" },
 };
 
 export default function Page() {
@@ -25,9 +25,17 @@ export default function Page() {
       <JsonLd name="Wise vs PayPal Cross-Border Transfer & Fee Calculator" description={description} path="/wise-vs-paypal-transfer-calculator" faqs={faqs} />
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <nav className="mb-5 text-sm text-slate-500"><a href="/">Home</a> / Wise vs PayPal Calculator</nav>
-        <header className="mb-8"><p className="mb-3 text-xs font-bold uppercase tracking-wider text-blue-700">Cross-border cost comparison</p><h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Wise vs PayPal Cross-Border Transfer & Fee Calculator</h1><p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">Compare estimated fees and recipient amounts using your own assumptions. Adjust percentage fees, fixed charges, and FX spreads to model the route you actually plan to use.</p></header>
+        <header className="mb-8"><p className="mb-3 text-xs font-bold uppercase tracking-wider text-blue-700">Cross-border cost comparison</p><h1 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Wise Fees Calculator: International Transfer & PayPal Comparison</h1><p className="mt-4 max-w-3xl text-lg leading-relaxed text-slate-600">Compare estimated fees and recipient amounts using your own assumptions. Adjust percentage fees, fixed charges, and FX spreads to model the route you actually plan to use.</p></header>
         <WisePayPalCalculator />
         <section className="mt-12 space-y-5">
+          <h2 className="text-2xl font-bold text-slate-900">Wise Fee Breakdown & Calculation Guide</h2>
+          <p className="leading-7 text-slate-600">A Wise transfer quote can combine a fixed component, a variable percentage component, and the exchange rate used for the currency pair. The exact mix depends on the sending country, destination, currencies, funding method, and transfer type. Enter the fee components from your own quote to model a route; the calculator does not fetch live Wise prices.</p>
+          <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white"><table className="w-full text-left text-sm"><thead className="bg-slate-100"><tr><th className="px-4 py-3">Component</th><th className="px-4 py-3">What it means</th><th className="px-4 py-3">How to model it</th></tr></thead><tbody className="divide-y divide-slate-200">
+            <tr><td className="px-4 py-3 font-medium">Fixed fee</td><td className="px-4 py-3">A fixed charge associated with a transfer or payment method</td><td className="px-4 py-3">Enter it in the Wise fixed fee field</td></tr>
+            <tr><td className="px-4 py-3 font-medium">Variable fee / percentage</td><td className="px-4 py-3">A percentage of the transfer amount</td><td className="px-4 py-3">Enter the quoted percentage in the transfer-fee field</td></tr>
+            <tr><td className="px-4 py-3 font-medium">Mid-market rate</td><td className="px-4 py-3">The reference exchange rate between the two currencies</td><td className="px-4 py-3">Compare the provider quote with the mid-market reference; any modeled FX spread is an assumption, not a live rate</td></tr>
+          </tbody></table></div>
+          <p className="text-sm leading-6 text-slate-500">You can customize the percentage fee, fixed fee, and estimated FX spread in the calculator to reflect different country and currency routes. Provider fees and rate quotes can change; verify the live quote before transferring.</p>
           <h2 className="text-2xl font-bold text-slate-900">How to compare the full transfer cost</h2>
           <p className="leading-7 text-slate-600">A useful comparison looks beyond the headline transfer fee. The effective cost can include the provider fee, a margin embedded in the exchange rate, funding or card charges, withdrawal costs, and charges imposed by receiving or intermediary banks. Compare both services using the same sending amount, destination, currencies, and delivery method.</p>
           <div className="overflow-x-auto rounded-xl border border-slate-200 bg-white"><table className="w-full text-left text-sm"><thead className="bg-slate-100"><tr><th className="px-4 py-3">Cost component</th><th className="px-4 py-3">Wise route</th><th className="px-4 py-3">PayPal route</th></tr></thead><tbody className="divide-y divide-slate-200">

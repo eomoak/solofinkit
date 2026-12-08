@@ -1,11 +1,13 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import CurrencySelector, { formatCurrency, type CurrencyCode } from "./CurrencySelector";
 
-const money = (n: number) => n.toLocaleString("en-US", { style: "currency", currency: "USD" });
 const num = (s: string) => Math.max(0, Number.parseFloat(s) || 0);
 
 export default function WisePayPalCalculator() {
+  const [currency, setCurrency] = useState<CurrencyCode>("USD");
+  const money = (value: number) => formatCurrency(value, currency);
   const [amount, setAmount] = useState("1000");
   const [paypalPercent, setPaypalPercent] = useState("4.49");
   const [paypalFixed, setPaypalFixed] = useState("0.49");
@@ -46,20 +48,21 @@ export default function WisePayPalCalculator() {
   return (
     <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
       <div className="grid gap-5 sm:grid-cols-2">
-        {field("Transfer amount (USD)", amount, setAmount, "USD")}
+        <CurrencySelector value={currency} onChange={setCurrency} />
+        {field("Transfer amount", amount, setAmount, "USD")}
         <div className="rounded-xl bg-slate-50 p-4 text-sm text-slate-600">Estimates use your entered assumptions. Exchange-rate spread is modeled separately from the stated transfer fee.</div>
       </div>
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
         <div className="space-y-4 rounded-xl border border-slate-200 p-4">
           <h3 className="font-semibold text-slate-900">PayPal assumptions</h3>
           {field("Percentage fee", paypalPercent, setPaypalPercent, "%")}
-          {field("Fixed fee (USD)", paypalFixed, setPaypalFixed, "USD")}
+          {field("Fixed fee", paypalFixed, setPaypalFixed, currency)}
           {field("Estimated FX spread", paypalFx, setPaypalFx, "%")}
         </div>
         <div className="space-y-4 rounded-xl border border-slate-200 p-4">
           <h3 className="font-semibold text-slate-900">Wise assumptions</h3>
           {field("Estimated transfer fee", wisePercent, setWisePercent, "%")}
-          {field("Fixed fee (USD)", wiseFixed, setWiseFixed, "USD")}
+          {field("Fixed fee", wiseFixed, setWiseFixed, currency)}
           {field("Estimated FX spread", wiseFx, setWiseFx, "%")}
         </div>
       </div>
@@ -85,7 +88,7 @@ export default function WisePayPalCalculator() {
         </p>
         <button type="button" onClick={copy} className="rounded-lg bg-blue-700 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-800">Copy comparison</button>
       </div>
-      <p className="mt-4 text-xs leading-relaxed text-slate-500">This simplified model assumes the entered fees and FX spreads are applied to the same USD amount. Actual Wise and PayPal routes can differ by sending country, receiving country, currency pair, payment method, funding source, account type, and payout method. Confirm the final quote in each provider’s interface.</p>
+      <p className="mt-4 text-xs leading-relaxed text-slate-500">This simplified model assumes the entered fees and FX spreads are applied to the same amount. The currency selector changes the display format only; it does not convert the underlying amount or fetch exchange rates. Actual Wise and PayPal routes can differ by sending country, receiving country, currency pair, payment method, funding source, account type, and payout method. Confirm the final quote in each provider’s interface.</p>
     </section>
   );
 }

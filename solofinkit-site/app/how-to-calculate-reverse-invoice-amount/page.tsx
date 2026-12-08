@@ -13,10 +13,10 @@ const faqs: FAQItem[] = [
 ];
 
 export const metadata: Metadata = {
-  title: "How to Calculate a Reverse Invoice Amount",
+  title: "How to Calculate a Reverse Invoice Amount | SoloFinKit",
   description,
   alternates: { canonical: "https://www.solofinkit.com/how-to-calculate-reverse-invoice-amount" },
-  openGraph: { title: "How to Calculate a Reverse Invoice Amount", description, url: "https://www.solofinkit.com/how-to-calculate-reverse-invoice-amount", siteName: "SoloFinKit", type: "article" },
+  openGraph: { title: "How to Calculate a Reverse Invoice Amount | SoloFinKit", description, url: "https://www.solofinkit.com/how-to-calculate-reverse-invoice-amount", siteName: "SoloFinKit", type: "article" },
 };
 
 function invoice(target: number, pct: number, fixed: number) {
@@ -39,6 +39,7 @@ export default function Page() {
         <section className="mt-10 space-y-4"><h2 className="text-2xl font-bold text-slate-900">Common reverse-invoicing mistakes</h2><ul className="list-disc space-y-2 pl-5 leading-7 text-slate-600"><li>Forgetting the fixed fee, which matters most on smaller transactions.</li><li>Ignoring currency conversion costs when the invoice and payout currencies differ.</li><li>Confusing payment processing gross-up with income-tax planning. Tax reserves should be modeled separately.</li><li>Using a generic rate instead of the exact fee schedule for the merchant account and payment route.</li></ul></section>
         <section className="mt-10 rounded-2xl border border-slate-200 bg-white p-5 sm:p-7"><h2 className="text-2xl font-bold text-slate-900">Calculate your own invoice amount</h2><p className="mt-2 leading-7 text-slate-600">Enter your actual processing and FX assumptions in the relevant calculator.</p><div className="mt-5 flex flex-wrap gap-3"><Link href="/paypal-international-fee-calculator" className="rounded-lg bg-blue-700 px-5 py-3 text-sm font-semibold text-white hover:bg-blue-800">PayPal reverse invoice calculator</Link><Link href="/stripe-international-fee-calculator" className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">Stripe payout calculator</Link><Link href="/freelance-invoice-net-income-calculator" className="rounded-lg border border-slate-300 px-5 py-3 text-sm font-semibold text-slate-800 hover:bg-slate-50">Freelance net income calculator</Link></div></section>
         <section className="mt-12 space-y-5"><h2 className="text-2xl font-bold text-slate-900">Frequently Asked Questions</h2>{faqs.map((faq) => <details key={faq.question} className="rounded-xl border border-slate-200 bg-white p-4"><summary className="cursor-pointer font-semibold text-slate-900">{faq.question}</summary><p className="mt-3 leading-7 text-slate-600">{faq.answer}</p></details>)}</section>
+        <p className="mt-6 leading-relaxed text-slate-600">For hourly contract planning, use the <a href="/hourly-rate-to-salary-calculator" className="font-semibold text-blue-700 underline underline-offset-4">Hourly Rate to Annual & Monthly Salary Calculator</a>.</p>
         <RelatedCalculators currentSlug="/how-to-calculate-reverse-invoice-amount" />
         <p className="mt-10 text-xs leading-relaxed text-slate-500">This guide is educational and does not constitute tax, legal, or financial advice. Confirm applicable fees and local invoicing rules.</p>
       </div>
